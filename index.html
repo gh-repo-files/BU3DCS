@@ -72,6 +72,58 @@
       }
       nav a:hover { background: rgba(255,255,255,0.06); transform: translateY(-1px); }
 
+      /* ПОИСК В ШАПКЕ */
+      .search-wrap {
+        position: relative; flex: 1 1 200px; max-width: 420px; min-width: 180px; order: 2;
+      }
+      .search-box { position: relative; display: flex; align-items: center; }
+      .search-box svg {
+        position: absolute; left: 10px; width: 16px; height: 16px;
+        stroke: var(--muted); pointer-events: none;
+      }
+      .search-input {
+        width: 100%; padding: 0.5rem 0.9rem 0.5rem 2.2rem;
+        background: var(--btn-bg); border: 1px solid var(--border); border-radius: 10px;
+        color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+        outline: none; transition: border-color 0.2s ease, background 0.2s ease;
+        -webkit-appearance: none; appearance: none;
+      }
+      .search-input::placeholder { color: var(--muted); }
+      .search-input:focus { border-color: rgba(255, 82, 82, 0.5); background: rgba(255,255,255,0.04); }
+      .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+      .search-results {
+        position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+        background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+        box-shadow: 0 24px 48px rgba(0,0,0,0.6); z-index: 150;
+        max-height: min(55vh, 420px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain; padding: 0.4rem; display: none;
+      }
+      .search-results.active { display: block; }
+      .search-item {
+        display: flex; align-items: baseline; gap: 0.6rem; width: 100%; text-align: left;
+        background: none; border: none; cursor: pointer; padding: 0.55rem 0.7rem;
+        border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem; transition: background 0.15s ease;
+      }
+      .search-item:hover, .search-item:focus-visible {
+        background: rgba(255, 82, 82, 0.12); outline: none;
+      }
+      .search-item + .search-item { margin-top: 2px; }
+      .search-type {
+        flex-shrink: 0; color: var(--accent); font-size: 0.68rem; text-transform: uppercase;
+        letter-spacing: 1px; background: rgba(255, 82, 82, 0.12);
+        border: 1px solid rgba(255, 82, 82, 0.3); border-radius: 5px; padding: 0.1rem 0.4rem;
+      }
+      .search-text {
+        flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .search-hit { color: var(--accent); font-weight: 700; }
+      .search-empty {
+        padding: 0.7rem; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem; text-align: center;
+      }
+
       main { max-width: 1140px; margin: 1rem auto; padding: 0 1rem; }
       section { scroll-margin-top: 75px; }
       h2 {
@@ -229,6 +281,21 @@
         padding: 0.6rem 0.5rem 0.6rem 16px;
         border-left: 2px solid rgba(255, 82, 82, 0.25);
         margin-left: 6px;
+      }
+
+      /* КНОПКА "СКОПИРОВАТЬ ССЫЛКУ" У ЭТАПА */
+      .stage-share-btn {
+        display: inline-block; margin-top: 0.6rem; padding: 0.4rem 0.8rem;
+        background: var(--btn-bg); border: 1px solid var(--border); border-radius: 8px;
+        color: var(--muted); cursor: pointer; user-select: none;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      .stage-share-btn:hover {
+        background: rgba(255, 82, 82, 0.12); border-color: rgba(255, 82, 82, 0.4); color: #fff;
+      }
+      .stage-share-btn.copied {
+        background: rgba(255, 82, 82, 0.2); border-color: rgba(255, 82, 82, 0.5); color: var(--accent);
       }
 
       /* АККОРДЕОН В МОДАЛКЕ УЧАСТНИКА */
@@ -455,6 +522,8 @@
       }
 
       @media (max-width: 600px) {
+        html { scroll-padding-top: 132px; }
+        section { scroll-margin-top: 132px; }
         .modal-overlay { padding: 0; }
         .modal-window { border-radius: 0; max-height: 100dvh; max-width: 100%; height: 100dvh; }
         .modal-header { padding: 1rem 1rem; }
@@ -470,8 +539,13 @@
         .team-img { width: 56px; height: 56px; }
         .team-member-card { padding: 0.55rem 0.75rem; }
         .team-name { font-size: 1rem; }
-        header { padding: 0.5rem 0.8rem; }
+        header { padding: 0.5rem 0.8rem; row-gap: 0.55rem; }
         nav a { font-size: 0.78rem; padding: 0.4rem 0.7rem; }
+        /* Поиск — своя полная строка под логотипом и меню */
+        .search-wrap { order: 3; flex: 1 1 100%; max-width: 100%; }
+        /* 16px, чтобы iOS не приближал страницу при фокусе на поле */
+        .search-input { font-size: 16px; }
+        .search-results { max-height: 50vh; }
         main { padding: 0 0.8rem; }
         .logo img { height: 3.8rem; }
         .modal-desc { font-size: 0.95rem; }
@@ -503,6 +577,9 @@
         .member-role-tag { font-size: 0.75rem; padding: 0.35rem 0.65rem; }
         .logo img { height: 3.4rem; }
         .member-plate { font-size: 0.7rem; padding: 0.65rem 0.8rem; }
+        .search-input { font-size: 16px; }
+        .search-item { font-size: 0.78rem; }
+        .search-type { font-size: 0.6rem; }
       }
 
       .viewer-container:fullscreen,
@@ -523,6 +600,21 @@
       <div class="logo">
         <img src="Лого.jpg" alt="BU3DCS" />
       </div>
+
+      <!-- ПОИСК -->
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+          <input type="search" class="search-input" id="siteSearchInput"
+                 placeholder="Поиск по сайту…" autocomplete="off" spellcheck="false"
+                 aria-label="Поиск по сайту" role="combobox" aria-expanded="false" aria-controls="searchResults">
+        </div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+
       <nav>
         <ul>
           <li><a href="#about">О нас</a></li>
@@ -625,6 +717,9 @@
       // Активный зритель, который сейчас тащат (единый глобальный обработчик ниже)
       let activeDragVid = null;
       let globalPointerListenersAttached = false;
+
+      // Какой проект сейчас открыт в модалке (для обновления адресной строки)
+      let currentProjectTitle = null;
 
       // ============================================================
       //  1. УЧАСТНИКИ
@@ -768,6 +863,16 @@
         }, ACC_DURATION + 80);
       }
 
+      // Мгновенное раскрытие (без анимации) — для перехода по ссылке и поиска
+      function expandAccInstant(content) {
+        if (!content) return;
+        clearAccHandlers(content);
+        content.style.transition = 'none';
+        content.style.height = 'auto';
+        void content.offsetHeight;
+        content.style.transition = '';
+      }
+
       function collapseAcc(content) {
         clearAccHandlers(content);
         const current = content.getBoundingClientRect().height;
@@ -844,14 +949,18 @@
       // ============================================================
       //  7. СБОРКА ЭТАПОВ
       // ============================================================
-      function appendStages(stages, container, parentTitle) {
+      function appendStages(stages, container, projectTitle, sectionTitle) {
         let stageNum = 1;
         stages.forEach(stage => {
           const vid = 'st' + (viewerIdCounter++);
 
           const plate = document.createElement('div');
           plate.className = 'version-plate';
-          plate.setAttribute('onclick', 'toggleVersionContent(this)');
+          plate.setAttribute('onclick', 'toggleStageContent(this)');
+          // Данные для ссылок-шеринга и поиска
+          plate.dataset.project = projectTitle;
+          plate.dataset.section = sectionTitle || '';
+          plate.dataset.stage = String(stageNum);
           plate.innerHTML = '<span>Этап ' + stageNum + '</span><span class="version-arrow">&#9660;</span>';
           stageNum++;
 
@@ -863,7 +972,11 @@
             stageMediaHTML(vid, stage) +
             '<p class="modal-desc" id="modalDesc' + vid + '"></p>' +
             '<p class="modal-tools" id="modalTools' + vid + '"></p>' +
-            '<p class="modal-tools" id="modalAuthor' + vid + '"></p>';
+            '<p class="modal-tools" id="modalAuthor' + vid + '"></p>' +
+            '<button type="button" class="stage-share-btn" onclick="copyStageLink(this)"' +
+              ' data-project="' + projectTitle + '"' +
+              ' data-section="' + (sectionTitle || '') + '"' +
+              ' data-stage="' + (stageNum - 1) + '">Скопировать ссылку</button>';
 
           content.appendChild(inner);
           container.appendChild(plate);
@@ -880,11 +993,70 @@
       }
 
       // ============================================================
-      //  8. ОТКРЫТИЕ/ЗАКРЫТИЕ МОДАЛКИ ПРОЕКТА
+      //  8. ССЫЛКИ-ШЕРИНГ (адресная строка)
       // ============================================================
-      function openProjectModal(title) {
+      function buildStageHash(project, section, stage) {
+        let h = '#p=' + encodeURIComponent(project);
+        if (section) h += '&s=' + encodeURIComponent(section);
+        if (stage) h += '&e=' + stage;
+        return h;
+      }
+
+      // Обновляем адресную строку тихо (без записей в истории и без hashchange)
+      function setHash(hash) {
+        const target = location.pathname + location.search + (hash || '');
+        const current = location.pathname + location.search + (location.hash || '');
+        if (target === current) return;
+        history.replaceState(null, '', target);
+      }
+
+      function parseHash() {
+        const raw = location.hash.replace(/^#/, '');
+        if (!raw) return null;
+        const params = new URLSearchParams(raw);
+        const project = params.get('p');
+        if (!project || !projectData[project]) return null;
+        let section = params.get('s');
+        if (section && !projectData[project].sections.some(s => s.title === section)) section = null;
+        let stage = null;
+        const e = parseInt(params.get('e'), 10);
+        if (!isNaN(e) && e >= 1) stage = e;
+        return { project: project, section: section, stage: stage };
+      }
+
+      // Плавный скролл внутри модалки (не двигаем страницу за модалкой)
+      function scrollToWithin(scrollEl, el, offset) {
+        if (!scrollEl || !el) return;
+        const r = el.getBoundingClientRect();
+        const br = scrollEl.getBoundingClientRect();
+        scrollEl.scrollTo({
+          top: scrollEl.scrollTop + (r.top - br.top) - (offset || 70),
+          behavior: 'smooth'
+        });
+      }
+
+      // Применяем ссылку: открываем проект, нужную секцию и этап
+      function applyHash() {
+        const target = parseHash();
+        if (!target) return;
+        closeSearch();
+        closeProjectModal(true); // на случай, если что-то уже открыто
+        openProjectModal(target.project, {
+          section: target.section,
+          stage: target.stage
+        });
+      }
+
+      window.addEventListener('hashchange', applyHash);
+
+      // ============================================================
+      //  9. ОТКРЫТИЕ/ЗАКРЫТИЕ МОДАЛКИ ПРОЕКТА
+      // ============================================================
+      function openProjectModal(title, target) {
         const data = projectData[title];
         if (!data) return; // защита от неизвестного проекта
+
+        currentProjectTitle = title;
 
         const overlay = document.getElementById('projectModalOverlay');
         document.getElementById('modalProjectTitle').textContent = title;
@@ -892,10 +1064,13 @@
         const body = document.getElementById('modalBody');
         body.innerHTML = '';
 
+        const sectionPlates = {}; // title -> { plate, content }
+
         data.sections.forEach(section => {
           if (section.title) {
             const plate = document.createElement('div');
             plate.className = 'version-plate parent-plate';
+            plate.dataset.section = section.title;
             plate.setAttribute('onclick', 'toggleParentAccordion(this)');
             plate.innerHTML = '<span>' + section.title + '</span><span class="version-arrow">&#9660;</span>';
 
@@ -904,24 +1079,54 @@
 
             body.appendChild(plate);
             body.appendChild(content);
-            appendStages(section.stages, content, section.title);
+            sectionPlates[section.title] = { plate: plate, content: content };
+            appendStages(section.stages, content, title, section.title);
           } else {
-            appendStages(section.stages, body);
+            appendStages(section.stages, body, title, null);
           }
         });
 
         resetAccordions();
         overlay.classList.add('active');
         body.scrollTop = 0;
+
+        // Переход по ссылке/поиску: мгновенно раскрываем нужное и подводим скролл
+        if (target) {
+          const sec = target.section ? sectionPlates[target.section] : null;
+          if (sec && !sec.plate.classList.contains('expanded')) {
+            sec.plate.classList.add('expanded');
+            expandAccInstant(sec.content);
+          }
+          let stagePlate = null;
+          if (target.stage) {
+            stagePlate = Array.from(body.querySelectorAll('.version-plate[data-stage]')).find(pl =>
+              pl.dataset.project === title &&
+              (pl.dataset.section || null) === (target.section || null) &&
+              pl.dataset.stage === String(target.stage)
+            );
+            if (stagePlate) {
+              stagePlate.classList.add('expanded');
+              expandAccInstant(stagePlate.nextElementSibling);
+            }
+          }
+          setTimeout(() => {
+            const el = stagePlate || (sec && sec.plate);
+            if (el) scrollToWithin(body, el);
+          }, 60);
+        }
+
+        setHash(buildStageHash(title, target && target.section, target && target.stage));
       }
 
-      function closeProjectModal() {
+      function closeProjectModal(skipHash) {
         document.getElementById('projectModalOverlay').classList.remove('active');
         resetAccordions();
         Object.keys(viewers).forEach(vid => {
           const v = viewers[vid];
           if (v && v.video) v.video.pause();
         });
+        currentProjectTitle = null;
+        if (!skipHash) setHash('');
       }
 
       document.getElementById('projectModalOverlay').addEventListener('click', (e) => {
@@ -929,7 +1134,7 @@
       });
 
       // ============================================================
-      //  9. СБРОС АККОРДЕОНОВ
+      //  10. СБРОС АККОРДЕОНОВ
       // ============================================================
       function resetAccordions() {
         document.querySelectorAll('.version-plate').forEach(plate => {
@@ -946,11 +1151,58 @@
         if (!plate.classList.contains('expanded')) {
           document.getElementById('modalBody').scrollTop = 0;
         }
+        // Синхронизируем адресную строку с состоянием
+        if (currentProjectTitle) {
+          if (plate.classList.contains('expanded')) {
+            setHash(buildStageHash(currentProjectTitle, plate.dataset.section, null));
+          } else {
+            setHash(buildStageHash(currentProjectTitle, null, null));
+          }
+        }
       }
 
-      function toggleVersionContent(plate) {
+      function toggleStageContent(plate) {
         const content = plate.nextElementSibling;
         toggleAcc(plate, content);
+        // Синхронизируем адресную строку с состоянием
+        if (currentProjectTitle) {
+          if (plate.classList.contains('expanded')) {
+            setHash(buildStageHash(plate.dataset.project, plate.dataset.section || null, plate.dataset.stage));
+          } else {
+            setHash(buildStageHash(plate.dataset.project, plate.dataset.section || null, null));
+          }
+        }
+      }
+
+      // Копирование ссылки на конкретный этап
+      function copyStageLink(btn) {
+        const hash = buildStageHash(btn.dataset.project, btn.dataset.section || null, btn.dataset.stage);
+        const url = location.origin + location.pathname + location.search + hash;
+        const original = btn.textContent;
+
+        const done = () => {
+          btn.textContent = 'Ссылка скопирована ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1600);
+        };
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) {}
+          ta.remove();
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
       }
 
       function toggleMemberAccordion(plate) {
@@ -959,7 +1211,7 @@
       }
 
       // ============================================================
-      //  10. МОДАЛКА УЧАСТНИКА
+      //  11. МОДАЛКА УЧАСТНИКА
       // ============================================================
       function memberIndex(name) {
         return MEMBER_LIST.findIndex(m => m.name === name);
@@ -1107,7 +1359,7 @@
       }
 
       // ============================================================
-      //  11. ПРОСМОТРЩИК
+      //  12. ПРОСМОТРЩИК
       // ============================================================
       const viewers = {};
 
@@ -1177,7 +1429,7 @@
       }
 
       // ============================================================
-      //  12. СКАЧИВАНИЕ
+      //  13. СКАЧИВАНИЕ
       // ============================================================
       function downloadMedia(vid, ev) {
         if (ev) {
@@ -1246,7 +1498,7 @@
       }
 
       // ============================================================
-      //  13. УПРАВЛЕНИЕ ВИДЕО
+      //  14. УПРАВЛЕНИЕ ВИДЕО
       // ============================================================
       function initVideoControls(vid, container, video) {
         const playBtn     = container.querySelector('[data-play-btn="' + vid + '"]');
@@ -1319,7 +1571,7 @@
       }
 
       // ============================================================
-      //  14. ТРАНСФОРМАЦИЯ (pan/zoom)
+      //  15. ТРАНСФОРМАЦИЯ (pan/zoom)
       // ============================================================
       function getRelativePoint(v, clientX, clientY) {
         const rect = v.container.getBoundingClientRect();
@@ -1482,7 +1734,7 @@
       document.addEventListener('webkitfullscreenchange', () => handleFullscreenChange(document.webkitFullscreenElement));
 
       // ============================================================
-      //  15. РЕСАЙЗ / ОРИЕНТАЦИЯ
+      //  16. РЕСАЙЗ / ОРИЕНТАЦИЯ
       // ============================================================
       function onResize() {
         Object.keys(viewers).forEach(vid => {
@@ -1494,7 +1746,7 @@
       window.addEventListener('orientationchange', () => { setTimeout(onResize, 300); });
 
       // ============================================================
-      //  16. ДИАГНОСТИКА ЗАГРУЗКИ ИЗОБРАЖЕНИЙ
+      //  17. ДИАГНОСТИКА ЗАГРУЗКИ ИЗОБРАЖЕНИЙ
       // ============================================================
       window.addEventListener('error', (e) => {
         if (e.target && e.target.tagName === 'IMG') {
@@ -1503,10 +1755,158 @@
       }, true);
 
       // ============================================================
-      //  17. КЛАВИАТУРА
+      //  18. ПОИСК ПО САЙТУ
+      // ============================================================
+      const searchInput   = document.getElementById('siteSearchInput');
+      const searchResults = document.getElementById('searchResults');
+      const searchWrap    = document.getElementById('searchWrap');
+      const SEARCH_LIMIT  = 8;
+
+      // Индекс: проекты, секции, этапы (по описаниям) и участники (по ролям)
+      const searchIndex = (() => {
+        const idx = [];
+        Object.keys(projectData).forEach(pt => {
+          idx.push({ type: 'project', label: 'Проект', project: pt, text: pt });
+          projectData[pt].sections.forEach(sec => {
+            if (sec.title) {
+              idx.push({ type: 'section', label: 'Раздел', project: pt, section: sec.title, text: sec.title });
+            }
+            sec.stages.forEach((st, i) => {
+              idx.push({
+                type: 'stage', label: 'Этап',
+                project: pt, section: sec.title || null, stage: i + 1,
+                text: (sec.title ? sec.title + ' — ' : '') + st.desc
+              });
+            });
+          });
+        });
+        MEMBER_LIST.forEach(m => {
+          const roles = (memberRoles[m.name] || []).map(r => r.roles.join(' ')).join(' ');
+          idx.push({ type: 'member', label: 'Участник', member: m.name, img: m.img, text: m.name + ' ' + roles });
+        });
+        return idx;
+      })();
+
+      function highlightText(node, text, q) {
+        const lower = text.toLowerCase();
+        const i = lower.indexOf(q);
+        if (i === -1) {
+          node.textContent = text;
+          return;
+        }
+        node.append(text.slice(0, i));
+        const mark = document.createElement('span');
+        mark.className = 'search-hit';
+        mark.textContent = text.slice(i, i + q.length);
+        node.append(mark);
+        node.append(text.slice(i + q.length));
+      }
+
+      function runSearch() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchResults.innerHTML = '';
+
+        if (!q) {
+          closeSearch();
+          return;
+        }
+
+        const scored = [];
+        searchIndex.forEach(item => {
+          const t = item.text.toLowerCase();
+          const pos = t.indexOf(q);
+          if (pos === -1) return;
+          // Точное совпадение — выше, совпадение в начале — ещё выше
+          let score = 2;
+          if (pos === 0) score = 1;
+          if (t === q) score = 0;
+          scored.push({ item: item, score: score, pos: pos });
+        });
+        scored.sort((a, b) => a.score - b.score || a.pos - b.pos);
+
+        if (!scored.length) {
+          const empty = document.createElement('div');
+          empty.className = 'search-empty';
+          empty.textContent = 'Ничего не найдено';
+          searchResults.appendChild(empty);
+          searchResults.classList.add('active');
+          searchInput.setAttribute('aria-expanded', 'true');
+          return;
+        }
+
+        scored.slice(0, SEARCH_LIMIT).forEach(({ item }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-item';
+          btn.setAttribute('role', 'option');
+
+          const tag = document.createElement('span');
+          tag.className = 'search-type';
+          tag.textContent = item.label;
+          btn.appendChild(tag);
+
+          const txt = document.createElement('span');
+          txt.className = 'search-text';
+          highlightText(txt, item.text, q);
+          btn.appendChild(txt);
+
+          btn.addEventListener('click', () => {
+            closeSearch();
+            searchInput.value = '';
+            searchInput.blur();
+            if (item.type === 'member') {
+              openMemberModal(item.member, item.img);
+            } else {
+              openProjectModal(item.project, {
+                section: item.section,
+                stage: item.type === 'stage' ? item.stage : null
+              });
+            }
+          });
+
+          searchResults.appendChild(btn);
+        });
+
+        searchResults.classList.add('active');
+        searchInput.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeSearch() {
+        searchResults.classList.remove('active');
+        searchInput.setAttribute('aria-expanded', 'false');
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', () => {
+        if (searchInput.value.trim()) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSearch();
+          searchInput.blur();
+        } else if (e.key === 'Enter') {
+          const first = searchResults.querySelector('.search-item');
+          if (first) {
+            e.preventDefault();
+            first.click();
+          }
+        }
+      });
+
+      // Клик мимо поиска — закрываем подсказки
+      document.addEventListener('click', (e) => {
+        if (!searchWrap.contains(e.target)) closeSearch();
+      });
+
+      // ============================================================
+      //  19. КЛАВИАТУРА
       // ============================================================
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          // Если фокус в поиске — закрыть только подсказки (обработано выше)
+          if (document.activeElement === searchInput) return;
+
           const dlOverlay = document.getElementById('dlDialogOverlay');
           if (dlOverlay && dlOverlay.style.display === 'flex') {
             closeDlDialog();
@@ -1546,7 +1946,10 @@
           const overlay = document.getElementById('projectModalOverlay');
           if (overlay && overlay.classList.contains('active')) closeProjectModal();
         }
-      }); 
+      });
+
+      // Если страница открыта сразу по ссылке на этап — раскрываем её
+      applyHash();
     </script>
   </body>
 </html>
