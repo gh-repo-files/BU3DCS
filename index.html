@@ -283,7 +283,7 @@
         margin-left: 6px;
       }
 
-      /* КНОПКА "СКОПИРОВАТЬ ССЫЛКУ" У ЭТАПА */
+      /* КНОПКА "СКОПИРОВАТЬ ССЫЛКУ НА ЭТАП" */
       .stage-share-btn {
         display: inline-block; margin-top: 0.6rem; padding: 0.4rem 0.8rem;
         background: var(--btn-bg); border: 1px solid var(--border); border-radius: 8px;
@@ -732,7 +732,7 @@
       const memberRoles = {
         'Ophiuchus': [
           { project: 'Тени города Рэха', roles: ['3D-моделлер', '3D-аниматор', 'Unity разработчик', 'Тестировщик'] },
-          { project: 'Ворон и миры', roles: ['3D-моделлер', '3D-аниматор', 'Unity разработчик', 'Звукорежиссёр'] }
+          { project: 'Ворон и миры', roles: ['3D-моделлер', '3D-аниматор', 'Звукорежиссёр'] }
         ],
         'Node': [
           { project: 'Тени города Рэха', roles: ['Программист (Unity)'] }
@@ -976,7 +976,7 @@
             '<button type="button" class="stage-share-btn" onclick="copyStageLink(this)"' +
               ' data-project="' + projectTitle + '"' +
               ' data-section="' + (sectionTitle || '') + '"' +
-              ' data-stage="' + (stageNum - 1) + '">Скопировать ссылку</button>';
+              ' data-stage="' + (stageNum - 1) + '">Скопировать ссылку на этап</button>';
 
           content.appendChild(inner);
           container.appendChild(plate);
