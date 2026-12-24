@@ -1,5 +1,3 @@
-Удали все упоминания об участниках номер 2 и номер 3 И сделай участника номер один ещё и Юнити разработчиком. Больше вообще ничего не меняй. 
-
 <!DOCTYPE html>
 <html lang="ru">
   <head>
@@ -554,16 +552,6 @@
             <span class="team-name">Ophiuchus</span>
             <span class="team-arrow">&#10142;</span>
           </div>
-          <div class="team-member-card" onclick="openMemberModal('Long Сarbine', 'L.jpeg')">
-            <img src="L.jpeg" alt="Long Сarbine" class="team-img">
-            <span class="team-name">Long Сarbine</span>
-            <span class="team-arrow">&#10142;</span>
-          </div>
-          <div class="team-member-card" onclick="openMemberModal('Dexilon333', 'D.jpg')">
-            <img src="D.jpg" alt="Dexilon333" class="team-img">
-            <span class="team-name">Dexilon333</span>
-            <span class="team-arrow">&#10142;</span>
-          </div>
           <div class="team-member-card" onclick="openMemberModal('Node', 'N.jpg')">
             <img src="N.jpg" alt="Node" class="team-img">
             <span class="team-name">Node</span>
@@ -642,22 +630,14 @@
       //  1. УЧАСТНИКИ
       // ============================================================
       const MEMBER_LIST = [
-        { name: 'Ophiuchus',    img: 'O.png' },
-        { name: 'Long Сarbine', img: 'L.jpeg' },
-        { name: 'Dexilon333',   img: 'D.jpg' },
-        { name: 'Node',         img: 'N.jpg' }
+        { name: 'Ophiuchus', img: 'O.png' },
+        { name: 'Node',      img: 'N.jpg' }
       ];
 
       const memberRoles = {
         'Ophiuchus': [
-          { project: 'Тени города Рэха', roles: ['3D-моделлер', '3D-аниматор', 'Тестировщик'] },
-          { project: 'Ворон и миры', roles: ['3D-моделлер', '3D-аниматор', 'Звукорежиссёр'] }
-        ],
-        'Long Сarbine': [
-          { project: 'Тени города Рэха', roles: ['3D-моделлер', '3D-аниматор','Звукорежиссёр', 'Тестировщик'] }
-        ],
-        'Dexilon333': [
-          { project: 'Тени города Рэха', roles: ['Unity разработчик', 'Тестировщик'] }
+          { project: 'Тени города Рэха', roles: ['3D-моделлер', '3D-аниматор', 'Unity разработчик', 'Тестировщик'] },
+          { project: 'Ворон и миры', roles: ['3D-моделлер', '3D-аниматор', 'Unity разработчик', 'Звукорежиссёр'] }
         ],
         'Node': [
           { project: 'Тени города Рэха', roles: ['Программист (Unity)'] }
@@ -690,7 +670,7 @@
                 { type: 'video', src: 'тгр са э8.mp4',
                   desc: 'Нет, это не итоговая сцена, а проверка модификаторов! 😅' },
                 { type: 'video', src: 'тгр са э9.mp4',
-                  desc: 'Часть рабочего процесса и предварительный результат.' }//,
+                  desc: 'Часть рабочего процесса и предварительный результат.'}//,
                 //{ type: 'video', src: 'тгр са э10.mp4',
                  // desc: 'Пересоздаю персонажа, часть первая.' }
               ]
@@ -892,7 +872,7 @@
           document.getElementById('modalDesc' + vid).textContent = stage.desc;
           document.getElementById('modalTools' + vid).textContent = 'Инструменты: ' + DEFAULT_TOOLS;
 
-          const author = (parentTitle === 'Сцена въезда в город') ? '-Long Сarbine' : '-Ophiuchus';
+          const author = '-Ophiuchus';
           document.getElementById('modalAuthor' + vid).textContent = author;
 
           initViewer(vid);
@@ -1570,5 +1550,3 @@
     </script>
   </body>
 </html>
-
- В ответе пришли полный доработанный код. Но после ответа кодом дай идеи для доработки сайта, но только идеи.
